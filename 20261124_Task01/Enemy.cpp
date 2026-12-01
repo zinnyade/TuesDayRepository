@@ -1,5 +1,6 @@
 #include "Enemy.h"
-Enemy::Enemy(const std::string& name) :name(name), hp(100) {
+#include <iostream>
+Enemy::Enemy(const std::string& name, int hp) :name(name), hp(hp) {
 	std::cout << name << "が出現しました。\n";
 }
 
@@ -8,18 +9,14 @@ Enemy::~Enemy()
 	std::cout << name << "が破棄されました。\n";
 }
 
-int Enemy::GetHp() const
+
+void Enemy::Display() const
 {
-	return hp;
+	std::cout << "名前:" << name << "\n"
+		<< "HP:" << hp << "\n";
 }
 
-void Enemy::Draw() const
-{
-	std::cout << name << "\n"
-		<< hp << "\n";
-}
-
-void Enemy::Damage(int damage)
+void Enemy::TakeDamage(int damage)
 {
 	hp -= damage;
 	if (hp < 0)
@@ -28,4 +25,16 @@ void Enemy::Damage(int damage)
 	}
 
 	std::cout << name << "は" << damage << "ダメージ受けました。\n";
+
+	std::cout << "残りのHP:" << hp << std::endl;
+}
+
+int Enemy::GetHp() const
+{
+	return hp;
+}
+
+const std::string& Enemy::GetName() const
+{
+	return name;
 }
